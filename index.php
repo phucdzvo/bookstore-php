@@ -10,6 +10,7 @@ $books = array(
 <head><meta charset="UTF-8"><title>Bookstore</title></head>
 <body>
   <h1>Cua hang Sach - Bookstore</h1>
+  <p>Xin chao Phuc </p>
   <p>Nguyen Hoang Phuc - DH52301551 - D23_TH03</p>
   <p>PHP version: <?php echo phpversion(); ?></p>
   <table border="1" cellpadding="6">
