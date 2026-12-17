@@ -1,0 +1,36 @@
+services:
+  php:
+    build: .
+    image: phucdzvo/bookstore-php56:latest
+    container_name: bookstore_php56
+    volumes:
+      - ./:/var/www/html
+
+  nginx:
+    image: nginx:alpine
+    container_name: bookstore_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+
+  mysql:
+    image: mysql:8.0
+    container_name: bookstore_mysql8
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8 --collation-server=utf8_general_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bookstore
+      MYSQL_USER: bookuser
+      MYSQL_PASSWORD: "123456"
+    ports:
+      - "3310:3306"
+    volumes:
+      - bookstore_mysql_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  bookstore_mysql_data:
